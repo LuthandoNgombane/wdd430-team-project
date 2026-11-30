@@ -11,6 +11,8 @@ import {
   listNeighborhoods,
 } from "@/lib/listings/service";
 
+import BrowseLoading from "./loading";
+
 export const metadata: Metadata = { title: "Browse listings" };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -27,7 +29,7 @@ export default function BrowsePage({ searchParams }: PageProps<"/listings">) {
         Find tools and gear to borrow from your neighbors.
       </p>
       {/* Reads the address filters and the database, so it loads after the page shell. */}
-      <Suspense fallback={<p className="mt-8 text-muted">Loading listings…</p>}>
+      <Suspense fallback={<BrowseLoading />}>
         <Results searchParams={searchParams} />
       </Suspense>
     </div>
