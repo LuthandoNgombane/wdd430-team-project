@@ -4,8 +4,18 @@ import { isListingId } from "../listings/service.ts";
 import { isIsoDate } from "../listings/validate.ts";
 
 export const MESSAGE_MAX = 2000;
-const TODAY =
-  "(statement_timestamp() AT TIME ZONE 'Africa/Johannesburg')::date";
+const REQUEST_TIME_ZONE = "Africa/Johannesburg";
+const TODAY = `(statement_timestamp() AT TIME ZONE '${REQUEST_TIME_ZONE}')::date`;
+
+export function earliestRequestDate(availableFrom: string): string {
+  const today = new Intl.DateTimeFormat("en-CA", {
+    timeZone: REQUEST_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+  return today > availableFrom ? today : availableFrom;
+}
 const STATUS = `CASE WHEN r.status = 'pending' AND r.start_date < ${TODAY}
                      THEN 'expired' ELSE r.status END`;
 
@@ -111,7 +121,7 @@ async function checkDates(
   if (start < listing.from || end > listing.to) {
     return fail(
       409,
-      `Choose dates within the listing's availability (${listing.from} to ${listing.to}).`,
+      `The request dates are outside the listing's availability (${listing.from} to ${listing.to}).`,
     );
   }
   const { rows } = await tx.query(
@@ -123,7 +133,7 @@ async function checkDates(
   if (rows.length)
     return fail(
       409,
-      "Those dates overlap an approved request. Choose different dates.",
+      "The request dates overlap an approved request.",
     );
 }
 
@@ -207,6 +217,7 @@ export async function updateRequest(
     return fail(403, "You cannot make this change to the request.");
 
   const alreadyUpdated = () => fail(409, "This request was already updated.");
+  // Expired is a display status for stored pending requests. Only approval is blocked.
   if (request.status !== "pending" && request.status !== "expired")
     return alreadyUpdated();
 
