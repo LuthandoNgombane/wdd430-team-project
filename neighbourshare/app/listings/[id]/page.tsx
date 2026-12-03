@@ -9,6 +9,8 @@ import { getCurrentUserId, signInPath } from "@/lib/auth/current-user";
 import { getDb } from "@/lib/db";
 import { getListing } from "@/lib/listings/service";
 
+import ListingLoading from "./loading";
+
 export const metadata: Metadata = { title: "Listing details" };
 
 /** "2026-11-20" -> "Nov 20, 2026", without time zone shifts. */
@@ -26,7 +28,7 @@ export default function ListingDetailsPage({
 }: PageProps<"/listings/[id]">) {
   return (
     // Reads the listing and the signed-in member, so it loads after the page shell.
-    <Suspense fallback={<p className="text-muted">Loading the listing…</p>}>
+    <Suspense fallback={<ListingLoading />}>
       <ListingDetails params={params} />
     </Suspense>
   );
