@@ -19,7 +19,9 @@ export function MyRequests({ requests, signInHref }: MyRequestsProps) {
 
       {requests.length === 0 ? (
         <div className="rounded-lg border border-border bg-surface px-6 py-8 text-center">
-          <p className="font-semibold">You haven&apos;t asked to borrow anything yet.</p>
+          <p className="font-semibold">
+            You haven&apos;t asked to borrow anything yet.
+          </p>
           <p className="mt-1 text-muted">
             Find something you need from a neighbor.
           </p>
@@ -52,7 +54,8 @@ export function MyRequests({ requests, signInHref }: MyRequestsProps) {
                     >
                       {request.otherMemberName}
                     </Link>{" "}
-                    · {formatDate(request.startDate)} – {formatDate(request.endDate)}
+                    · {formatDate(request.startDate)} –{" "}
+                    {formatDate(request.endDate)}
                   </p>
                 </div>
                 <StatusBadge status={request.status} />
@@ -61,7 +64,9 @@ export function MyRequests({ requests, signInHref }: MyRequestsProps) {
               {/* Contact details are only sent by the server once the owner approves. */}
               {request.status === "approved" && request.ownerContact && (
                 <div className="rounded-md border border-primary bg-primary/10 p-3">
-                  <p className="font-semibold">Contact {request.otherMemberName}</p>
+                  <p className="font-semibold">
+                    Contact {request.otherMemberName}
+                  </p>
                   <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                     <dt className="font-medium">Email</dt>
                     <dd className="min-w-0 break-words">

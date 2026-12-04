@@ -80,7 +80,10 @@ export async function getDashboard(
       ...outgoingRows.map((r) => r.ownerId),
     ]),
   ]);
-  const withName = (request: RequestRow, otherId: string): DashboardRequest => ({
+  const withName = (
+    request: RequestRow,
+    otherId: string,
+  ): DashboardRequest => ({
     ...request,
     otherMemberName: names.get(otherId) ?? "A former member",
   });

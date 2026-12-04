@@ -23,7 +23,10 @@ export function MyListings({ listings }: { listings: OwnListing[] }) {
           <p className="mt-1 text-muted">
             Share something your neighbors could borrow.
           </p>
-          <Link href="/listings/new" className={buttonClasses("primary", "mt-4")}>
+          <Link
+            href="/listings/new"
+            className={buttonClasses("primary", "mt-4")}
+          >
             Create a listing
           </Link>
         </div>

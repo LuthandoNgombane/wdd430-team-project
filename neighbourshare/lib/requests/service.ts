@@ -131,10 +131,7 @@ async function checkDates(
     [id, start, end],
   );
   if (rows.length)
-    return fail(
-      409,
-      "The request dates overlap an approved request.",
-    );
+    return fail(409, "The request dates overlap an approved request.");
 }
 
 function requestFields(body: unknown): Record<string, unknown> {

@@ -119,7 +119,11 @@ export async function listListings(
        AND ($2::text IS NULL OR l.category = $2)
        AND ($3::uuid IS NULL OR l.owner_id = $3)
      ORDER BY l.created_at DESC, l.id`,
-    [filters.neighborhood ?? null, filters.category ?? null, filters.ownerId ?? null],
+    [
+      filters.neighborhood ?? null,
+      filters.category ?? null,
+      filters.ownerId ?? null,
+    ],
   );
   return (rows as ListingRow[]).map(toListing);
 }
@@ -259,7 +263,13 @@ export async function updateListing(
        AND start_date >= $4 AND end_date <= $5          -- inside the current dates
        AND (start_date < $2 OR end_date > $3)           -- outside the new ones
      ORDER BY start_date`,
-    [id, v.availableFrom, v.availableTo, current.availableFrom, current.availableTo],
+    [
+      id,
+      v.availableFrom,
+      v.availableTo,
+      current.availableFrom,
+      current.availableTo,
+    ],
   );
   if (outside.length) {
     const borrows = outside as BorrowDates[];

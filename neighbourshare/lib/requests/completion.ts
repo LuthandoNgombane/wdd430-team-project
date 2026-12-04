@@ -5,7 +5,6 @@ import { readRequest } from "./service.ts";
 
 type RequestResult = Awaited<ReturnType<typeof readRequest>>;
 
-
 export async function completeRequest(
   tx: Queryable,
   userId: string,

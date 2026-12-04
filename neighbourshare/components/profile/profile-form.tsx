@@ -68,7 +68,9 @@ export function ProfileForm({
   const [values, setValues] = useState<Values>(() => toValues(initial));
   // The profile as last saved. "Discard changes" and leaving the page go
   // back to it, and changing its email needs the current password.
-  const [savedValues, setSavedValues] = useState<Values>(() => toValues(initial));
+  const [savedValues, setSavedValues] = useState<Values>(() =>
+    toValues(initial),
+  );
   const [currentPassword, setCurrentPassword] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [formError, setFormError] = useState("");
@@ -117,7 +119,9 @@ export function ProfileForm({
     resetToSaved(savedValues);
     // The button disappears, so put focus back at the start of the form.
     requestAnimationFrame(() =>
-      formRef.current?.querySelector<HTMLElement>(`#${fieldId("name")}`)?.focus(),
+      formRef.current
+        ?.querySelector<HTMLElement>(`#${fieldId("name")}`)
+        ?.focus(),
     );
   }
 
@@ -151,7 +155,8 @@ export function ProfileForm({
     const check = validateProfile(values, neighborhoods);
     const found: FormErrors = check.ok ? {} : { ...check.errors };
     if (emailChanged && !currentPassword) {
-      found.currentPassword = "Enter your current password to change your email.";
+      found.currentPassword =
+        "Enter your current password to change your email.";
     }
     if (Object.keys(found).length > 0) return showErrors(found);
 
@@ -161,7 +166,9 @@ export function ProfileForm({
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         // The password is only sent when it's needed.
-        body: JSON.stringify(emailChanged ? { ...values, currentPassword } : values),
+        body: JSON.stringify(
+          emailChanged ? { ...values, currentPassword } : values,
+        ),
       });
       const data = await response.json().catch(() => ({}));
       if (response.ok) {
@@ -202,7 +209,11 @@ export function ProfileForm({
           // scroll-mt keeps it clear of a sticky header when focus scrolls to it.
           className="flex scroll-mt-24 gap-3 rounded-md border border-primary bg-primary/10 p-4 focus:outline-none"
         >
-          <CheckCircleIcon width={20} height={20} className="mt-0.5 shrink-0 text-primary" />
+          <CheckCircleIcon
+            width={20}
+            height={20}
+            className="mt-0.5 shrink-0 text-primary"
+          />
           <div>
             <p className="font-semibold">Profile saved</p>
             <p className="mt-1">
@@ -263,7 +274,9 @@ export function ProfileForm({
         />
 
         <fieldset className="flex flex-col gap-6 rounded-lg border border-border p-4">
-          <legend className="px-1 font-semibold">Contact details (private)</legend>
+          <legend className="px-1 font-semibold">
+            Contact details (private)
+          </legend>
           <p className="-mt-2 text-sm text-muted">
             Only shown to a neighbor after you approve their borrow request.
           </p>
@@ -320,7 +333,10 @@ export function ProfileForm({
               Discard changes
             </Button>
           )}
-          <Link href={publicHref} className="font-medium text-primary underline hover:text-primary-hover">
+          <Link
+            href={publicHref}
+            className="font-medium text-primary underline hover:text-primary-hover"
+          >
             View your public profile
           </Link>
         </div>
