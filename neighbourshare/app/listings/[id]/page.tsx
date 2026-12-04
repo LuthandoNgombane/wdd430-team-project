@@ -15,8 +15,6 @@ import {
 
 import ListingLoading from "./loading";
 
-import ListingLoading from "./loading";
-
 export const metadata: Metadata = { title: "Listing details" };
 
 /** "2026-11-20" -> "Nov 20, 2026", without time zone shifts. */
