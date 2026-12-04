@@ -7,12 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "db:migrate": "node scripts/migrate.mjs",
     "db:check": "node scripts/check-db.mjs",
     "seed": "node scripts/seed.mjs",
     "test:db": "node --test tests/database.test.mjs",
     "test:listings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/listings.test.mjs",
-    "test:profiles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/profiles.test.mjs"
+    "test:profiles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/profiles.test.mjs",
+    "test:dashboard": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/dashboard.test.mjs",
+    "test:completion": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/completion.test.mjs",
+    "test:races": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/request-races.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

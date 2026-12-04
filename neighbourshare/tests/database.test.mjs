@@ -105,7 +105,10 @@ test("schema and seed are repeatable and enforce the issue requirements", async 
       await db.query("SELECT DISTINCT category FROM listings")
     ).rows.map((r) => r.category);
     for (const category of categories)
-      assert.ok(domain.includes(`'${category}'`));
+      // Either quote style, so formatting the file with Prettier can't break this check.
+      assert.ok(
+        domain.includes(`'${category}'`) || domain.includes(`"${category}"`),
+      );
   } finally {
     await db.close();
   }
