@@ -6,7 +6,7 @@ import { RequestForm } from "@/components/requests/request-form";
 import { getCurrentUserId, signInPath } from "@/lib/auth/current-user";
 import { getDb } from "@/lib/db";
 import { getListing } from "@/lib/listings/service";
-import { MESSAGE_MAX } from "@/lib/requests/service";
+import { earliestRequestDate, MESSAGE_MAX } from "@/lib/requests/service";
 
 export const metadata: Metadata = { title: "Request to borrow" };
 
@@ -28,6 +28,7 @@ async function RequestDetails({ params }: { params: Promise<{ id: string }> }) {
 
   const listing = await getListing(getDb(), id);
   if (!listing) notFound();
+  const earliestDate = earliestRequestDate(listing.availableFrom);
 
   return (
     <section className="mx-auto grid max-w-2xl gap-6">
@@ -39,6 +40,8 @@ async function RequestDetails({ params }: { params: Promise<{ id: string }> }) {
       </h1>
       {userId === listing.owner.id ? (
         <p>You cannot borrow your own listing.</p>
+      ) : earliestDate > listing.availableTo ? (
+        <p>This listing has no remaining available dates.</p>
       ) : (
         <>
           <p>
@@ -47,7 +50,7 @@ async function RequestDetails({ params }: { params: Promise<{ id: string }> }) {
           </p>
           <RequestForm
             listingId={listing.id}
-            availableFrom={listing.availableFrom}
+            earliestDate={earliestDate}
             availableTo={listing.availableTo}
             messageMax={MESSAGE_MAX}
             signInHref={signIn}

@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 type Props = {
   listingId: string;
-  availableFrom: string;
+  earliestDate: string;
   availableTo: string;
   messageMax: number;
   signInHref: string;
@@ -26,7 +26,7 @@ type State = {
 
 export function RequestForm({
   listingId,
-  availableFrom,
+  earliestDate,
   availableTo,
   messageMax,
   signInHref,
@@ -81,7 +81,7 @@ export function RequestForm({
         label="Start date"
         name="startDate"
         type="date"
-        min={availableFrom}
+        min={earliestDate}
         max={availableTo}
         defaultValue={state.startDate}
         required
@@ -90,7 +90,7 @@ export function RequestForm({
         label="End date"
         name="endDate"
         type="date"
-        min={availableFrom}
+        min={earliestDate}
         max={availableTo}
         defaultValue={state.endDate}
         required
