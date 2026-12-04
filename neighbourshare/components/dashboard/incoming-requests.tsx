@@ -74,6 +74,15 @@ export function IncomingRequests({
                   signInHref={signInHref}
                 />
               )}
+
+              {request.status === "approved" && (
+                <RequestActions
+                  requestId={request.id}
+                  actions={["completed"]}
+                  context={`${request.listingTitle} borrowed by ${request.otherMemberName}`}
+                  signInHref={signInHref}
+                />
+              )}
             </li>
           ))}
         </ul>

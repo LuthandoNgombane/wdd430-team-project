@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { AlertCircleIcon } from "@/components/ui/icons";
 
-type Decision = "approved" | "rejected" | "cancelled";
+type Decision = "approved" | "rejected" | "cancelled" | "completed";
 
 // "hidden" is only read by screen readers, so each button says which request
 // it changes, e.g. "Approve request for Ladder from Sam".
@@ -13,11 +13,15 @@ const LABELS: Record<Decision, { idle: string; busy: string; hidden: string }> =
   approved: { idle: "Approve", busy: "Approving…", hidden: "request for" },
   rejected: { idle: "Reject", busy: "Rejecting…", hidden: "request for" },
   cancelled: { idle: "Cancel request", busy: "Cancelling…", hidden: "for" },
+  completed: { idle: "Mark as returned", busy: "Saving…", hidden: "for" },
 };
 
 type RequestActionsProps = {
   requestId: string;
-  /** Owners get approved and rejected; borrowers get cancelled. */
+  /**
+   * Owners get approved and rejected while pending, and completed once
+   * approved; borrowers get cancelled.
+   */
   actions: Decision[];
   /** Which request the buttons change, e.g. "Ladder from Sam" (screen readers only). */
   context: string;
@@ -45,11 +49,17 @@ export function RequestActions({
     setSaving(status);
     setError("");
     try {
-      const response = await fetch(`/api/requests/${requestId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status }),
-      });
+      // "Mark as returned" has its own endpoint; the other decisions share PATCH.
+      const response =
+        status === "completed"
+          ? await fetch(`/api/requests/${requestId}/completion`, {
+              method: "POST",
+            })
+          : await fetch(`/api/requests/${requestId}`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status }),
+            });
       if (response.status === 401) {
         window.location.assign(signInHref);
         return;
@@ -104,7 +114,11 @@ export function RequestActions({
         {actions.map((status) => (
           <Button
             key={status}
-            variant={status === "approved" ? "primary" : "secondary"}
+            variant={
+              status === "approved" || status === "completed"
+                ? "primary"
+                : "secondary"
+            }
             onClick={() => decide(status)}
             disabled={busy}
           >
