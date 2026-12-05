@@ -17,7 +17,7 @@ NeighbourShare helps neighbours borrow and lend items they only need occasionall
 1. Open the live app, choose **Browse**, filter by neighbourhood or category, and open an item to see its details and available dates.
 2. Sign in with the demo credentials provided in Canvas, or create a member account. The app uses Auth.js v5 with email and password.
 3. Use a demo account to create a listing with a photo and availability dates, then open it to edit its details. Open **Profile** to update your member information.
-4. On a build with borrow requests enabled, sign in as a different member to request the listing. Use the owner's account to approve it once the reservation dashboard is available.
+4. Sign in as a different member to request the listing. Use the owner's account to approve it from the **Dashboard**, then mark it as returned once the item comes back.
 
 ## Run locally
 
@@ -61,6 +61,9 @@ The app uses the Next.js App Router, TypeScript, React, Tailwind CSS, Auth.js, a
 | --- | --- |
 | `/api/listings` | `GET` lists active items and supports neighbourhood/category filters. `POST` creates a listing for the signed-in member. |
 | `/api/listings/[id]` | `GET` returns listing details. An owner can use `PATCH` to edit or `DELETE` to hide their listing, subject to existing borrow requests. |
+| `/api/requests` | Signed-in members use `GET` to list the requests they are part of or `POST` to send a borrow request. |
+| `/api/requests/[id]` | `GET` returns one request to its borrower or owner. `PATCH` lets the owner approve or reject, or the borrower cancel, a pending request. |
+| `/api/requests/[id]/completion` | `POST` lets the owner mark an approved borrow as returned. |
 | `/api/users` | `POST` registers a member. |
 | `/api/users/me` | Signed-in members use `GET` to read or `PATCH` to update their own profile. |
 | `/api/users/[id]` | `GET` returns a public member profile. |
@@ -85,4 +88,3 @@ The database-backed tests use isolated PGlite fixtures. The production build req
 
 - A listing has one continuous availability range. Browse filters cover neighbourhood and category.
 - Member email verification is tracked as a future improvement in [Issue #34](https://github.com/LuthandoNgombane/wdd430-team-project/issues/34).
-- The [borrow request API and form](https://github.com/LuthandoNgombane/wdd430-team-project/pull/49), [reservation dashboard](https://github.com/LuthandoNgombane/wdd430-team-project/issues/27), and [loading, error, and empty states](https://github.com/LuthandoNgombane/wdd430-team-project/pull/57) are tracked separately. Verify the deployed revision before demonstrating these features.
