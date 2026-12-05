@@ -1,3 +1,6 @@
+# Light House Mobile
+Our strongest categories are Accessibility, Best Practices and SEO (100), and our weakest is Performance (92).
+
 # Accessibility audit
 
 Checked against the accessibility rules in the design plan and the constitution.
