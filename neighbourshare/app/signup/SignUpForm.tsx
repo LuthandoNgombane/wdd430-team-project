@@ -6,6 +6,7 @@ import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { buttonClasses } from "@/components/ui/button";
 import { AlertCircleIcon } from "@/components/ui/icons";
 import type { FieldErrors, SignUpField } from "@/lib/validation";
+import { readJson, type SignUpResponse } from "@/lib/api-types";
 
 const FIELD_ORDER: SignUpField[] = [
   "name",
@@ -99,7 +100,7 @@ export default function SignUpForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values),
       });
-      const result = await response.json().catch(() => ({}));
+      const result = await readJson<SignUpResponse>(response);
 
       if (response.status === 201) {
         router.push("/signin?registered=1");

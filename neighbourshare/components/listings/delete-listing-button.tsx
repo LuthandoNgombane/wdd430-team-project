@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { AlertCircleIcon } from "@/components/ui/icons";
+import { readJson, type ApiError } from "@/lib/api-types";
 
 type DeleteListingButtonProps = {
   listingId: string;
@@ -37,7 +38,7 @@ export function DeleteListingButton({
         window.location.assign(signInHref);
         return;
       }
-      const data = await response.json().catch(() => ({}));
+      const data = await readJson<ApiError>(response);
       setError(data.error ?? "The listing could not be deleted. Try again.");
     } catch {
       setError(

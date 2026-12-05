@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { AlertCircleIcon } from "@/components/ui/icons";
+import { readJson, type ApiError } from "@/lib/api-types";
 
 type Decision = "approved" | "rejected" | "cancelled" | "completed";
 
@@ -70,7 +71,7 @@ export function RequestActions({
         // stay disabled until the new status is on screen.
         startRefresh(() => router.refresh());
       } else {
-        const data = await response.json().catch(() => ({}));
+        const data = await readJson<ApiError>(response);
         setError(data.error ?? "The request could not be updated. Try again.");
         // e.g. "This request was already updated." or "This request has expired."
         if (response.status === 409) setOutdated(true);

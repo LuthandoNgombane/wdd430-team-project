@@ -24,6 +24,7 @@ import {
   type ProfileField,
   type ProfileInput,
 } from "@/lib/profiles/validate";
+import { readJson, type ProfileResponse } from "@/lib/api-types";
 
 type Values = Record<ProfileField, string>;
 type FormField = ProfileField | "currentPassword";
@@ -170,8 +171,8 @@ export function ProfileForm({
           emailChanged ? { ...values, currentPassword } : values,
         ),
       });
-      const data = await response.json().catch(() => ({}));
-      if (response.ok) {
+      const data = await readJson<ProfileResponse>(response);
+      if (response.ok && data.profile) {
         setValues(toValues(data.profile));
         setSavedValues(toValues(data.profile));
         setCurrentPassword("");

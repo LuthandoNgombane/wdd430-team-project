@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Textarea } from "@/components/ui/textarea";
+import { readJson, type ApiError } from "@/lib/api-types";
 
 type Props = {
   listingId: string;
@@ -53,7 +54,7 @@ export function RequestForm({
           };
         }
         if (response.status < 500) {
-          const { error } = await response.json();
+          const { error } = await readJson<ApiError>(response);
           if (typeof error === "string") return { ...values, error };
         }
       } catch {
