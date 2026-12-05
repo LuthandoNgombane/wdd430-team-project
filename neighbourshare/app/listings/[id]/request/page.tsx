@@ -8,10 +8,7 @@ import { getDb } from "@/lib/db";
 import { getListing } from "@/lib/listings/service";
 import { earliestRequestDate, MESSAGE_MAX } from "@/lib/requests/service";
 
-export const metadata: Metadata = {
-  title: "Request to borrow",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = { title: "Request to borrow" };
 
 export default function RequestPage({
   params,

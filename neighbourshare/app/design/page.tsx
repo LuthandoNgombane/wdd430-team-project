@@ -32,11 +32,7 @@ const palette = [
   { name: "Border", token: "--border", use: "Card borders & dividers" },
 ];
 
-// Internal design-system reference: not for search results (#51).
-export const metadata: Metadata = {
-  title: "Design system",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = { title: "Design system" };
 
 export default function DesignPage() {
   return (
