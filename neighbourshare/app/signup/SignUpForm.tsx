@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
+import { buttonClasses } from '@/components/ui/button';
 import { AlertCircleIcon } from '@/components/ui/icons';
 import type { FieldErrors, SignUpField } from '@/lib/validation';
 
@@ -182,7 +183,7 @@ export default function SignUpForm({ neighborhoods }: { neighborhoods: string[] 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-md bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+        className={buttonClasses('primary', 'w-full font-semibold')}
       >
         {submitting ? 'Creating account…' : 'Create account'}
       </button>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useActionState, useEffect, useRef } from 'react';
+import { buttonClasses } from '@/components/ui/button';
 import { AlertCircleIcon } from '@/components/ui/icons';
 import { authenticate, type SignInState } from './actions';
 
@@ -81,7 +82,7 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-md bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+        className={buttonClasses('primary', 'w-full font-semibold')}
       >
         {pending ? 'Signing in…' : 'Sign in'}
       </button>

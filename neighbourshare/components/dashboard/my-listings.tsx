@@ -11,7 +11,7 @@ export function MyListings({ listings }: { listings: OwnListing[] }) {
           My listings <span className="text-muted">({listings.length})</span>
         </h2>
         {listings.length > 0 && (
-          <Link href="/listings/new" className={buttonClasses("secondary")}>
+          <Link href="/listings/new" className={buttonClasses()}>
             Add a listing
           </Link>
         )}
