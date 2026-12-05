@@ -117,6 +117,7 @@ cd neighbourshare
 npm run test:db
 npm run test:listings
 npm run test:profiles
+npm run test:metadata
 npx tsc --noEmit
 npm run lint
 npm run build

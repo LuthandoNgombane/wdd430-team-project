@@ -4,7 +4,10 @@ import { Suspense } from 'react';
 import { CheckCircleIcon } from '@/components/ui/icons';
 import SignInForm from './SignInForm';
 
-export const metadata: Metadata = { title: 'Sign in' };
+export const metadata: Metadata = {
+  title: 'Sign in',
+  description: 'Sign in to NeighbourShare to borrow from and lend to your neighbours.',
+};
 
 type SearchParams = Promise<{ callbackUrl?: string | string[]; registered?: string | string[] }>;
 

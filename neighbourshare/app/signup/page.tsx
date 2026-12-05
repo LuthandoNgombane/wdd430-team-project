@@ -4,7 +4,10 @@ import { Suspense } from 'react';
 import { getNeighborhoods } from '@/lib/users';
 import SignUpForm from './SignUpForm';
 
-export const metadata: Metadata = { title: 'Sign up' };
+export const metadata: Metadata = {
+  title: 'Sign up',
+  description: 'Create a free NeighbourShare account to borrow and lend items in your neighbourhood.',
+};
 
 async function SignUpFormWithNeighborhoods() {
   const neighborhoods = await getNeighborhoods();

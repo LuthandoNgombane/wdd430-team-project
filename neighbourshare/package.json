@@ -12,7 +12,8 @@
     "seed": "node scripts/seed.mjs",
     "test:db": "node --test tests/database.test.mjs",
     "test:listings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/listings.test.mjs",
-    "test:profiles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/profiles.test.mjs"
+    "test:profiles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/profiles.test.mjs",
+    "test:metadata": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/metadata.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

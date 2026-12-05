@@ -11,7 +11,7 @@ import { getDashboard } from '@/lib/dashboard/service';
 import { getDb } from '@/lib/db';
 import DashboardLoading from './loading';
 
-export const metadata: Metadata = { title: 'Dashboard' };
+export const metadata: Metadata = { title: 'Dashboard', robots: { index: false, follow: false } };
 
 async function DashboardContent() {
   await connection();

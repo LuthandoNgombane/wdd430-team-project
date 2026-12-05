@@ -7,7 +7,7 @@ import { getDb } from "@/lib/db";
 import { listNeighborhoods } from "@/lib/listings/service";
 import { getUploadMode } from "@/lib/listings/upload-mode";
 
-export const metadata: Metadata = { title: "Add a listing" };
+export const metadata: Metadata = { title: "Add a listing", robots: { index: false, follow: false } };
 
 export default function NewListingPage() {
   return (
