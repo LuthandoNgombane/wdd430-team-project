@@ -12,7 +12,7 @@ import {
   countPendingOutsideAvailability,
   getListing,
 } from "@/lib/listings/service";
-import { summarize } from "@/lib/metadata";
+import { SITE_OPEN_GRAPH, summarize } from "@/lib/metadata";
 
 import ListingLoading from "./loading";
 
@@ -34,6 +34,7 @@ export async function generateMetadata({
     title: listing.title,
     description,
     openGraph: {
+      ...SITE_OPEN_GRAPH,
       title: listing.title,
       description,
       type: "article",

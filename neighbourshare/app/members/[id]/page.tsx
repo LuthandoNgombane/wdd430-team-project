@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { cache, Suspense } from "react";
 import { Card } from "@/components/ui/card";
 import { getDb } from "@/lib/db";
-import { summarize } from "@/lib/metadata";
+import { SITE_OPEN_GRAPH, summarize } from "@/lib/metadata";
 import { getPublicProfile } from "@/lib/profiles/service";
 
 // Shared by the page title and the page itself: one database query per request.
@@ -23,7 +23,12 @@ export async function generateMetadata({
   return {
     title: profile.name,
     description,
-    openGraph: { title: profile.name, description, type: "profile" },
+    openGraph: {
+      ...SITE_OPEN_GRAPH,
+      title: profile.name,
+      description,
+      type: "profile",
+    },
   };
 }
 
