@@ -31,6 +31,11 @@ import {
   type FieldErrors,
   type ListingField,
 } from "@/lib/listings/validate";
+import {
+  readJson,
+  type ListingResponse,
+  type UploadResponse,
+} from "@/lib/api-types";
 
 type Values = Record<ListingField, string>;
 
@@ -151,9 +156,9 @@ export function ListingForm({
     const body = new FormData();
     body.append("photo", photo);
     const response = await fetch("/api/uploads", { method: "POST", body });
-    const data = await response.json().catch(() => ({}));
+    const data = await readJson<UploadResponse>(response);
     if (response.status === 401) throw new SignedOut();
-    if (!response.ok) throw new PhotoError(data.error);
+    if (!response.ok || !data.url) throw new PhotoError(data.error);
     return data.url;
   }
 
@@ -191,8 +196,8 @@ export function ListingForm({
           body: JSON.stringify({ ...values, photoUrl }),
         },
       );
-      const data = await response.json().catch(() => ({}));
-      if (response.ok) {
+      const data = await readJson<ListingResponse>(response);
+      if (response.ok && data.listing) {
         savedValuesRef.current = { ...values, photoUrl };
         router.push(`/listings/${data.listing.id}`);
         return; // keep the button disabled while the next page loads
