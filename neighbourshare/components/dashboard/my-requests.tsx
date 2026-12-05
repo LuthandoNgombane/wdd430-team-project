@@ -41,7 +41,7 @@ export function MyRequests({ requests, signInHref }: MyRequestsProps) {
                   <h3 className="break-words text-lg font-semibold">
                     <Link
                       href={`/listings/${request.listingId}`}
-                      className="text-primary underline-offset-4 hover:underline"
+                      className="text-primary-hover underline underline-offset-4 hover:underline"
                     >
                       {request.listingTitle}
                     </Link>
@@ -50,7 +50,7 @@ export function MyRequests({ requests, signInHref }: MyRequestsProps) {
                     Owned by{" "}
                     <Link
                       href={`/members/${request.ownerId}`}
-                      className="font-medium text-primary underline underline-offset-4"
+                      className="font-medium text-primary-hover underline underline-offset-4"
                     >
                       {request.otherMemberName}
                     </Link>{" "}
