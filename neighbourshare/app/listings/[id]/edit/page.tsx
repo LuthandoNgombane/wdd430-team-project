@@ -8,7 +8,10 @@ import { getDb } from "@/lib/db";
 import { getListing, listNeighborhoods } from "@/lib/listings/service";
 import { getUploadMode } from "@/lib/listings/upload-mode";
 
-export const metadata: Metadata = { title: "Edit listing", robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "Edit listing",
+  robots: { index: false, follow: false },
+};
 
 export default function EditListingPage({
   params,

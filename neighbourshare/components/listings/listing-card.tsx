@@ -22,7 +22,10 @@ export function ListingCard({
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
-    <Link href={`/listings/${listing.id}`} className="group block h-full rounded-lg">
+    <Link
+      href={`/listings/${listing.id}`}
+      className="group block h-full rounded-lg"
+    >
       <Card
         image={{ src: listing.photoUrl, alt: listing.title }}
         className="h-full transition-shadow group-hover:shadow-md"
@@ -30,7 +33,9 @@ export function ListingCard({
         <p className="inline-block rounded-md bg-accent px-2 py-0.5 text-sm font-semibold text-on-accent">
           {listing.category}
         </p>
-        <Heading className="mt-2 text-xl font-semibold">{listing.title}</Heading>
+        <Heading className="mt-2 text-xl font-semibold">
+          {listing.title}
+        </Heading>
         <p className="mt-1 text-sm text-muted">
           {listing.condition} · {listing.neighborhood}
         </p>

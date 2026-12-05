@@ -49,7 +49,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           fallback={
             <header className="sticky top-0 z-50 border-b border-border bg-surface">
               <Container className="flex h-16 items-center">
-                <span className="text-xl font-semibold text-primary">NeighbourShare</span>
+                <span className="text-xl font-semibold text-primary">
+                  NeighbourShare
+                </span>
               </Container>
             </header>
           }
@@ -63,7 +65,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             }
           />
         </Suspense>
-        <main id="main-content" tabIndex={-1} className="flex-1 py-8 focus:outline-none">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 py-8 focus:outline-none"
+        >
           <Container>{children}</Container>
         </main>
         <Footer />

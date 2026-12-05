@@ -56,7 +56,10 @@ export default function Home() {
       <Section title="How it works">
         <ol className="grid gap-6 sm:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="rounded-lg border border-border bg-surface p-4 shadow-sm">
+            <li
+              key={title}
+              className="rounded-lg border border-border bg-surface p-4 shadow-sm"
+            >
               <span className="flex size-10 items-center justify-center rounded-full bg-primary text-on-primary">
                 <Icon width={20} height={20} />
               </span>
@@ -129,7 +132,10 @@ async function RecentListings() {
     <Section
       title="Recently added"
       action={
-        <Link href="/listings" className="font-semibold text-primary underline-offset-4 hover:underline">
+        <Link
+          href="/listings"
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+        >
           View all listings <span aria-hidden="true">→</span>
         </Link>
       }
@@ -137,7 +143,10 @@ async function RecentListings() {
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {listings.map((listing, i) => (
           // Two on phones keeps the page short; all four from 640px up.
-          <li key={listing.id} className={i >= 2 ? "hidden sm:block" : undefined}>
+          <li
+            key={listing.id}
+            className={i >= 2 ? "hidden sm:block" : undefined}
+          >
             <ListingCard listing={listing} headingLevel={3} />
           </li>
         ))}
@@ -149,10 +158,18 @@ async function RecentListings() {
 function RecentFallback() {
   return (
     <section>
-      <p role="status" className="text-muted">Loading recent listings…</p>
-      <div aria-hidden="true" className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <p role="status" className="text-muted">
+        Loading recent listings…
+      </p>
+      <div
+        aria-hidden="true"
+        className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="aspect-[4/3] rounded-lg border border-border bg-surface" />
+          <div
+            key={i}
+            className="aspect-[4/3] rounded-lg border border-border bg-surface"
+          />
         ))}
       </div>
     </section>

@@ -21,8 +21,13 @@ export function summarize(text: string, limit = DESCRIPTION_LIMIT): string {
  * previews and the sitemap. On Vercel this comes from the production domain;
  * locally it falls back to the dev server.
  */
-export function siteUrl(env: Record<string, string | undefined> = process.env): string {
+export function siteUrl(
+  env: Record<string, string | undefined> = process.env,
+): string {
   const host = env.NEXT_PUBLIC_SITE_URL || env.VERCEL_PROJECT_PRODUCTION_URL;
   if (!host) return "http://localhost:3000";
-  return (host.startsWith("http") ? host : `https://${host}`).replace(/\/+$/, "");
+  return (host.startsWith("http") ? host : `https://${host}`).replace(
+    /\/+$/,
+    "",
+  );
 }

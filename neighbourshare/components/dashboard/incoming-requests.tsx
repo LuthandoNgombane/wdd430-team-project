@@ -19,12 +19,15 @@ export function IncomingRequests({
   return (
     <section aria-labelledby="incoming-heading">
       <h2 id="incoming-heading" className="mb-4 text-2xl font-semibold">
-        Incoming requests <span className="text-muted">({requests.length})</span>
+        Incoming requests{" "}
+        <span className="text-muted">({requests.length})</span>
       </h2>
 
       {requests.length === 0 ? (
         <div className="rounded-lg border border-border bg-surface px-6 py-8 text-center">
-          <p className="font-semibold">No one has asked to borrow your items yet.</p>
+          <p className="font-semibold">
+            No one has asked to borrow your items yet.
+          </p>
           <p className="mt-1 text-muted">
             {hasListings
               ? "When a neighbor sends a request, it shows up here for you to approve or reject."
@@ -56,7 +59,8 @@ export function IncomingRequests({
                     >
                       {request.otherMemberName}
                     </Link>{" "}
-                    · {formatDate(request.startDate)} – {formatDate(request.endDate)}
+                    · {formatDate(request.startDate)} –{" "}
+                    {formatDate(request.endDate)}
                   </p>
                 </div>
                 <StatusBadge status={request.status} />

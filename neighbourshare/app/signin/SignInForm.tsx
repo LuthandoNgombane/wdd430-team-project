@@ -1,15 +1,18 @@
-'use client';
+"use client";
 
-import { useActionState, useEffect, useRef } from 'react';
-import { buttonClasses } from '@/components/ui/button';
-import { AlertCircleIcon } from '@/components/ui/icons';
-import { authenticate, type SignInState } from './actions';
+import { useActionState, useEffect, useRef } from "react";
+import { buttonClasses } from "@/components/ui/button";
+import { AlertCircleIcon } from "@/components/ui/icons";
+import { authenticate, type SignInState } from "./actions";
 
 const inputClass =
-  'w-full rounded-md border border-input-border bg-surface px-3 py-2 text-foreground aria-[invalid=true]:border-error';
+  "w-full rounded-md border border-input-border bg-surface px-3 py-2 text-foreground aria-[invalid=true]:border-error";
 
 export default function SignInForm({ redirectTo }: { redirectTo: string }) {
-  const [state, formAction, pending] = useActionState<SignInState, FormData>(authenticate, {});
+  const [state, formAction, pending] = useActionState<SignInState, FormData>(
+    authenticate,
+    {},
+  );
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
@@ -46,10 +49,13 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
           required
           className={inputClass}
           aria-invalid={Boolean(state.errors?.email || state.message)}
-          aria-describedby={state.errors?.email ? 'email-error' : undefined}
+          aria-describedby={state.errors?.email ? "email-error" : undefined}
         />
         {state.errors?.email && (
-          <p id="email-error" className="mt-1 flex items-center gap-1 text-sm text-error">
+          <p
+            id="email-error"
+            className="mt-1 flex items-center gap-1 text-sm text-error"
+          >
             <AlertCircleIcon className="shrink-0" />
             {state.errors.email}
           </p>
@@ -69,10 +75,15 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
           required
           className={inputClass}
           aria-invalid={Boolean(state.errors?.password || state.message)}
-          aria-describedby={state.errors?.password ? 'password-error' : undefined}
+          aria-describedby={
+            state.errors?.password ? "password-error" : undefined
+          }
         />
         {state.errors?.password && (
-          <p id="password-error" className="mt-1 flex items-center gap-1 text-sm text-error">
+          <p
+            id="password-error"
+            className="mt-1 flex items-center gap-1 text-sm text-error"
+          >
             <AlertCircleIcon className="shrink-0" />
             {state.errors.password}
           </p>
@@ -82,9 +93,9 @@ export default function SignInForm({ redirectTo }: { redirectTo: string }) {
       <button
         type="submit"
         disabled={pending}
-        className={buttonClasses('primary', 'w-full font-semibold')}
+        className={buttonClasses("primary", "w-full font-semibold")}
       >
-        {pending ? 'Signing in…' : 'Sign in'}
+        {pending ? "Signing in…" : "Sign in"}
       </button>
     </form>
   );

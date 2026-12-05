@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Suspense } from 'react';
-import { getNeighborhoods } from '@/lib/users';
-import SignUpForm from './SignUpForm';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { getNeighborhoods } from "@/lib/users";
+import SignUpForm from "./SignUpForm";
 
 export const metadata: Metadata = {
-  title: 'Sign up',
-  description: 'Create a free NeighbourShare account to borrow and lend items in your neighbourhood.',
+  title: "Sign up",
+  description:
+    "Create a free NeighbourShare account to borrow and lend items in your neighbourhood.",
 };
 
 async function SignUpFormWithNeighborhoods() {
@@ -19,8 +20,11 @@ export default function SignUpPage() {
     <div className="mx-auto w-full max-w-md">
       <h1 className="mb-2 text-3xl font-bold">Create your account</h1>
       <p className="mb-8 text-muted">
-        Already a member?{' '}
-        <Link href="/signin" className="font-medium text-primary underline hover:text-primary-hover">
+        Already a member?{" "}
+        <Link
+          href="/signin"
+          className="font-medium text-primary underline hover:text-primary-hover"
+        >
           Sign in
         </Link>
       </p>

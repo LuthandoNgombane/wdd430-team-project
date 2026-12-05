@@ -268,7 +268,13 @@ export async function updateListing(
        AND start_date >= $4 AND end_date <= $5          -- inside the current dates
        AND (start_date < $2 OR end_date > $3)           -- outside the new ones
      ORDER BY start_date`,
-    [id, v.availableFrom, v.availableTo, current.availableFrom, current.availableTo],
+    [
+      id,
+      v.availableFrom,
+      v.availableTo,
+      current.availableFrom,
+      current.availableTo,
+    ],
   );
   if (outside.length) {
     const borrows = outside as BorrowDates[];

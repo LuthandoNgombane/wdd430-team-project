@@ -7,7 +7,10 @@ import { getDb } from "@/lib/db";
 import { listNeighborhoods } from "@/lib/listings/service";
 import { getOwnProfile } from "@/lib/profiles/service";
 
-export const metadata: Metadata = { title: "Your profile", robots: { index: false, follow: false } };
+export const metadata: Metadata = {
+  title: "Your profile",
+  robots: { index: false, follow: false },
+};
 
 export default function ProfilePage() {
   return (
