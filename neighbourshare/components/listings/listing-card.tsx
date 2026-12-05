@@ -12,7 +12,15 @@ function formatDate(iso: string) {
   });
 }
 
-export function ListingCard({ listing }: { listing: Listing }) {
+export function ListingCard({
+  listing,
+  headingLevel = 2,
+}: {
+  listing: Listing;
+  /** 2 on Browse; 3 where the cards sit under a section h2 (home page). */
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   return (
     <Link
       href={`/listings/${listing.id}`}
@@ -25,7 +33,9 @@ export function ListingCard({ listing }: { listing: Listing }) {
         <p className="inline-block rounded-md bg-accent px-2 py-0.5 text-sm font-semibold text-on-accent">
           {listing.category}
         </p>
-        <h2 className="mt-2 text-xl font-semibold">{listing.title}</h2>
+        <Heading className="mt-2 text-xl font-semibold">
+          {listing.title}
+        </Heading>
         <p className="mt-1 text-sm text-muted">
           {listing.condition} · {listing.neighborhood}
         </p>

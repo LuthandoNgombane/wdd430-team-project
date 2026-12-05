@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache, Suspense } from "react";
 import { Card } from "@/components/ui/card";
 import { getDb } from "@/lib/db";
+import { SITE_OPEN_GRAPH, summarize } from "@/lib/metadata";
 import { getPublicProfile } from "@/lib/profiles/service";
 
 // Shared by the page title and the page itself: one database query per request.
@@ -13,7 +14,22 @@ export async function generateMetadata({
   params,
 }: PageProps<"/members/[id]">): Promise<Metadata> {
   const profile = await loadProfile((await params).id);
-  return { title: profile ? profile.name : "Member not found" };
+  if (!profile) return { title: "Member not found" };
+  // Public fields only: getPublicProfile never returns email or phone.
+  const count = profile.listings.length;
+  const description = summarize(
+    `${profile.name} in ${profile.neighborhood} shares ${count} item${count === 1 ? "" : "s"} on NeighbourShare. ${profile.bio}`,
+  );
+  return {
+    title: profile.name,
+    description,
+    openGraph: {
+      ...SITE_OPEN_GRAPH,
+      title: profile.name,
+      description,
+      type: "profile",
+    },
+  };
 }
 
 export default function MemberPage({ params }: PageProps<"/members/[id]">) {

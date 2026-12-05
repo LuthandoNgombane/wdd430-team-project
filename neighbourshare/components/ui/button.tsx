@@ -6,7 +6,10 @@ const base =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-primary text-on-primary not-disabled:hover:bg-primary-hover",
+  // Standard button: green with a border in the text colour (black in light
+  // mode; light in dark mode, where a black border wouldn't show).
+  primary:
+    "border border-foreground bg-primary text-on-primary not-disabled:hover:bg-primary-hover",
   secondary:
     "border border-input-border bg-surface text-foreground not-disabled:hover:bg-border",
 };

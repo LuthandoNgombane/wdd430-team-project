@@ -110,6 +110,8 @@ export async function listListings(
     category?: string | null;
     /** Only this member's listings (public profile). Must be a valid UUID. */
     ownerId?: string | null;
+    /** The newest N only (home page). Leave out for all of them. */
+    limit?: number | null;
   } = {},
 ): Promise<Listing[]> {
   const { rows } = await db.query(
@@ -118,11 +120,14 @@ export async function listListings(
        AND ($1::text IS NULL OR l.neighborhood = $1)
        AND ($2::text IS NULL OR l.category = $2)
        AND ($3::uuid IS NULL OR l.owner_id = $3)
-     ORDER BY l.created_at DESC, l.id`,
+     ORDER BY l.created_at DESC, l.id
+     LIMIT $4`,
     [
       filters.neighborhood ?? null,
       filters.category ?? null,
       filters.ownerId ?? null,
+      // LIMIT NULL means no limit in PostgreSQL.
+      filters.limit ?? null,
     ],
   );
   return (rows as ListingRow[]).map(toListing);

@@ -13,7 +13,11 @@ import {
 
 import BrowseLoading from "./loading";
 
-export const metadata: Metadata = { title: "Browse listings" };
+export const metadata: Metadata = {
+  title: "Browse listings",
+  description:
+    "Browse tools, garden, camping, sports, kitchen and party items to borrow from neighbours, filtered by neighbourhood and category.",
+};
 
 type SearchParams = Record<string, string | string[] | undefined>;
 

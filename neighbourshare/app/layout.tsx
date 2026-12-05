@@ -6,6 +6,7 @@ import { AccountLinks } from "@/components/layout/account-links";
 import { Container } from "@/components/layout/container";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { SITE_OPEN_GRAPH, siteUrl } from "@/lib/metadata";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,8 +19,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Base for relative URLs in link previews (e.g. a listing's photo path).
+  metadataBase: new URL(siteUrl()),
   title: { default: "NeighbourShare", template: "%s | NeighbourShare" },
   description: "Borrow and lend items with your neighbours.",
+  // Default link preview; pages override the title, description and image.
+  openGraph: { ...SITE_OPEN_GRAPH, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

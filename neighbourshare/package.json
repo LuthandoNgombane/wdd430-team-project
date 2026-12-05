@@ -17,7 +17,8 @@
     "test:profiles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/profiles.test.mjs",
     "test:dashboard": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/dashboard.test.mjs",
     "test:completion": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/completion.test.mjs",
-    "test:races": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/request-races.test.mjs"
+    "test:races": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/request-races.test.mjs",
+    "test:metadata": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests/metadata.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

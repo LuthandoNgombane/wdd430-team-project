@@ -2,6 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { auth } from "@/auth";
 import { signOutAction } from "@/app/signin/actions";
+import { buttonClasses } from "@/components/ui/button";
 
 const linkClass =
   "inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:text-primary-hover hover:underline";
@@ -17,26 +18,21 @@ export async function AccountLinks() {
         <Link href="/signin" className={linkClass}>
           Sign in
         </Link>
-        <Link
-          href="/signup"
-          className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 font-semibold text-on-primary hover:bg-primary-hover"
-        >
+        <Link href="/signup" className={buttonClasses()}>
           Sign up
         </Link>
       </>
     );
   }
 
+  // First name only ("Hi, Thandi"); the full name is on the profile.
+  const firstName = session.user.name?.trim().split(/\s+/)[0] || "there";
+
   return (
     <>
-      <span className="max-w-40 truncate text-muted">
-        Hi, {session.user.name}
-      </span>
+      <span className="max-w-40 truncate text-muted">Hi, {firstName}</span>
       <form action={signOutAction}>
-        <button
-          type="submit"
-          className="inline-flex min-h-11 items-center rounded-md border border-input-border px-4 font-medium hover:bg-background"
-        >
+        <button type="submit" className={buttonClasses()}>
           Sign out
         </button>
       </form>

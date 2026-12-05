@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -30,6 +31,8 @@ const palette = [
   { name: "Input border", token: "--input-border", use: "Form field borders" },
   { name: "Border", token: "--border", use: "Card borders & dividers" },
 ];
+
+export const metadata: Metadata = { title: "Design system" };
 
 export default function DesignPage() {
   return (

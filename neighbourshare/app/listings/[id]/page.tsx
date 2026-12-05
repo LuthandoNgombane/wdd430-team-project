@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { DeleteListingButton } from "@/components/listings/delete-listing-button";
 import { buttonClasses } from "@/components/ui/button";
 import { AlertCircleIcon } from "@/components/ui/icons";
@@ -12,10 +12,36 @@ import {
   countPendingOutsideAvailability,
   getListing,
 } from "@/lib/listings/service";
+import { SITE_OPEN_GRAPH, summarize } from "@/lib/metadata";
 
 import ListingLoading from "./loading";
 
-export const metadata: Metadata = { title: "Listing details" };
+// Shared by the page title and the page itself: one database query per request.
+const loadListing = cache((id: string) => getListing(getDb(), id));
+
+// The listing's own title, description and photo, so a shared link shows a
+// proper preview (#51). Never includes the owner's contact details.
+export async function generateMetadata({
+  params,
+}: PageProps<"/listings/[id]">): Promise<Metadata> {
+  const listing = await loadListing((await params).id);
+  if (!listing) return { title: "Listing not found" };
+  // Condition and area first, so a long description is what gets shortened.
+  const description = summarize(
+    `${listing.condition} condition · ${listing.neighborhood}. ${listing.description}`,
+  );
+  return {
+    title: listing.title,
+    description,
+    openGraph: {
+      ...SITE_OPEN_GRAPH,
+      title: listing.title,
+      description,
+      type: "article",
+      images: [{ url: listing.photoUrl, alt: listing.title }],
+    },
+  };
+}
 
 /** "2026-11-20" -> "Nov 20, 2026", without time zone shifts. */
 function formatDate(iso: string) {
@@ -40,7 +66,7 @@ export default function ListingDetailsPage({
 
 async function ListingDetails({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const listing = await getListing(getDb(), id);
+  const listing = await loadListing(id);
   if (!listing) notFound();
 
   const userId = await getCurrentUserId();
@@ -68,7 +94,8 @@ async function ListingDetails({ params }: { params: Promise<{ id: string }> }) {
           <p className="inline-block rounded-md bg-accent px-2 py-0.5 text-sm font-semibold text-on-accent">
             {listing.category}
           </p>
-          <h1 className="mt-3 break-words text-[2.4375rem] font-bold">
+          {/* 31px on phones (long titles wrapped to three lines at 39px), 39px from 640px. */}
+          <h1 className="mt-3 break-words text-[1.9375rem] font-bold sm:text-[2.4375rem]">
             {listing.title}
           </h1>
           <p className="mt-2 text-muted">
