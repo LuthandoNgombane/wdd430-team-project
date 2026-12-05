@@ -7,6 +7,9 @@
  *
  * Accent is a fill color only (badges, highlights): in light mode it is too
  * light to use as text on the page, so put --on-accent text on top of it.
+ *
+ * Every text color reaches WCAG AAA (7:1) on both --background and --surface,
+ * in light and dark mode. Check new colors before changing these values.
  */
 :root {
   color-scheme: light dark;
@@ -15,15 +18,15 @@
   --surface: #ffffff;
   --foreground: #1c1917;
   --muted: #57534e;
-  --primary: #166534;
+  --primary: #156233;
   --on-primary: #ffffff;
   --primary-hover: #14532d;
   --accent: #f59e0b;
   --on-accent: #1c1917;
-  --error: #b91c1c;
-  --warning: #b45309;
-  --info: #1d4ed8;
-  --focus: #1d4ed8;
+  --error: #a91a1a;
+  --warning: #8c4007;
+  --info: #1b49c9;
+  --focus: #1b49c9;
   --input-border: #78716c;
   /* Decorative borders (cards, dividers). Use --input-border for form fields. */
   --border: #e7e5e4;
@@ -34,13 +37,13 @@
     --background: #1c1917;
     --surface: #292524;
     --foreground: #f5f5f4;
-    --muted: #a8a29e;
+    --muted: #b5b0ac;
     --primary: #4ade80;
     --on-primary: #052e16;
     --primary-hover: #86efac;
     --accent: #fbbf24;
     --on-accent: #1c1917;
-    --error: #f87171;
+    --error: #fa9595;
     --warning: #fbbf24;
     --info: #93c5fd;
     --focus: #93c5fd;

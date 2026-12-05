@@ -72,7 +72,7 @@ export function MyRequests({ requests, signInHref }: MyRequestsProps) {
                     <dd className="min-w-0 break-words">
                       <a
                         href={`mailto:${request.ownerContact.email}`}
-                        className="text-primary underline underline-offset-4"
+                        className="text-primary-hover underline underline-offset-4"
                       >
                         {request.ownerContact.email}
                       </a>
@@ -83,7 +83,7 @@ export function MyRequests({ requests, signInHref }: MyRequestsProps) {
                         <dd>
                           <a
                             href={`tel:${request.ownerContact.phone.replace(/[^\d+]/g, "")}`}
-                            className="text-primary underline underline-offset-4"
+                            className="text-primary-hover underline underline-offset-4"
                           >
                             {request.ownerContact.phone}
                           </a>

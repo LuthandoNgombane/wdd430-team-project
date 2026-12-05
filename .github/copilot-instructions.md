@@ -89,9 +89,9 @@ This workspace uses Next.js 16.4.5. Before changing framework-sensitive code, re
 ## Design system
 
 - Use warm neutral surfaces with community green as the primary brand color.
-- Preserve WCAG 2.2 AA contrast in every color pair and AAA body-text contrast. Use the planned palette unless an accessibility-preserving approved change is needed.
-- Light mode: background `#FAFAF9`, surface `#FFFFFF`, body text `#1C1917`, muted text `#57534E`, primary `#166534`, primary hover `#14532D`, accent `#F59E0B`, error `#B91C1C`, warning `#B45309`, focus/info `#1D4ED8`, and input border `#78716C`.
-- Dark mode: background `#1C1917`, surface `#292524`, body text `#F5F5F4`, muted text `#A8A29E`, primary `#4ADE80`, primary hover `#86EFAC`, accent `#FBBF24`, error `#F87171`, warning `#FBBF24`, focus/info `#93C5FD`, and input border `#78716C`.
+- Preserve WCAG 2.2 AAA contrast (7:1) for every text color on the background and surface, in both modes. Use the planned palette unless an accessibility-preserving approved change is needed.
+- Light mode: background `#FAFAF9`, surface `#FFFFFF`, body text `#1C1917`, muted text `#57534E`, primary `#156233`, primary hover `#14532D`, accent `#F59E0B`, error `#A91A1A`, warning `#8C4007`, focus/info `#1B49C9`, and input border `#78716C`.
+- Dark mode: background `#1C1917`, surface `#292524`, body text `#F5F5F4`, muted text `#B5B0AC`, primary `#4ADE80`, primary hover `#86EFAC`, accent `#FBBF24`, error `#FA9595`, warning `#FBBF24`, focus/info `#93C5FD`, and input border `#78716C`.
 - Follow the operating system `prefers-color-scheme` setting for dark mode.
 - Never communicate status by color alone. Request badges include a text label and icon for Pending, Approved, Rejected, Cancelled, and Completed.
 - Every interactive element has a visible 2px focus outline in the focus color with a 2px offset.
