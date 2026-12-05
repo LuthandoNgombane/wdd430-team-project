@@ -134,6 +134,14 @@ test('listing queries', async (t) => {
       assert.equal((await listListings(db, { neighborhood: names[1], category: 'Tools' })).length, 0);
     });
 
+    await t.test('limit returns only the newest listings, in the same order', async () => {
+      const all = await listListings(db);
+      const newest = await listListings(db, { limit: 3 });
+      assert.deepEqual(newest.map((l) => l.id), all.slice(0, 3).map((l) => l.id));
+      assert.equal((await listListings(db, { limit: null })).length, all.length);
+      assert.equal((await listListings(db, { category: 'Tools', limit: 50 })).length, 1);
+    });
+
     await t.test('getListing returns null for unknown or malformed ids', async () => {
       assert.equal(await getListing(db, MISSING), null);
       assert.equal(await getListing(db, 'not-a-uuid'), null);
