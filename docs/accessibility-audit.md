@@ -24,3 +24,16 @@ Completed with Tab, Shift+Tab, Enter, Space, Escape and the arrow keys, with no 
 - One `h1` per page, with no skipped heading levels
 - Every form field has a visible label
 - At 200% zoom nothing overlaps, no sideways scroll, and all buttons stay reachable
+
+## Lighthouse (mobile, all categories)
+
+Home page of the live site, Chrome incognito window.
+
+| Category | Score |
+| --- | --- |
+| Performance | 92 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
+
+Our strongest categories are Accessibility, Best Practices and SEO (100), and our weakest is Performance (92).
