@@ -220,7 +220,8 @@ export function ProfileForm({
               Your changes have been saved.{" "}
               <Link
                 href={publicHref}
-                className="font-medium text-primary-hover underline">
+                className="font-medium text-primary-hover underline"
+              >
                 View your public profile
               </Link>
             </p>
