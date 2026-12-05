@@ -1,26 +1,29 @@
-import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
-import { connection } from 'next/server';
-import { Suspense } from 'react';
-import { auth } from '@/auth';
-import { IncomingRequests } from '@/components/dashboard/incoming-requests';
-import { MyListings } from '@/components/dashboard/my-listings';
-import { MyRequests } from '@/components/dashboard/my-requests';
-import { signInPath } from '@/lib/auth/current-user';
-import { getDashboard } from '@/lib/dashboard/service';
-import { getDb } from '@/lib/db';
-import DashboardLoading from './loading';
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { auth } from "@/auth";
+import { IncomingRequests } from "@/components/dashboard/incoming-requests";
+import { MyListings } from "@/components/dashboard/my-listings";
+import { MyRequests } from "@/components/dashboard/my-requests";
+import { signInPath } from "@/lib/auth/current-user";
+import { getDashboard } from "@/lib/dashboard/service";
+import { getDb } from "@/lib/db";
+import DashboardLoading from "./loading";
 
-export const metadata: Metadata = { title: 'Dashboard' };
+export const metadata: Metadata = { title: "Dashboard" };
 
 async function DashboardContent() {
   await connection();
   const session = await auth();
-  const signIn = signInPath('/dashboard');
+  const signIn = signInPath("/dashboard");
   // proxy.ts already sends signed-out visitors to sign-in; this is a backup.
   if (!session?.user?.id) redirect(signIn);
 
-  const { listings, incoming, outgoing } = await getDashboard(getDb(), session.user.id);
+  const { listings, incoming, outgoing } = await getDashboard(
+    getDb(),
+    session.user.id,
+  );
 
   return (
     <>

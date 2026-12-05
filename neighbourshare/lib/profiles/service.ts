@@ -117,7 +117,9 @@ export async function updateOwnProfile(
     if (typeof password !== "string" || !password) {
       return {
         kind: "invalid",
-        errors: { currentPassword: "Enter your current password to change your email." },
+        errors: {
+          currentPassword: "Enter your current password to change your email.",
+        },
       };
     }
     if (!(await compare(password, passwordHash))) {

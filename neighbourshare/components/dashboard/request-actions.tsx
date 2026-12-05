@@ -9,12 +9,13 @@ type Decision = "approved" | "rejected" | "cancelled" | "completed";
 
 // "hidden" is only read by screen readers, so each button says which request
 // it changes, e.g. "Approve request for Ladder from Sam".
-const LABELS: Record<Decision, { idle: string; busy: string; hidden: string }> = {
-  approved: { idle: "Approve", busy: "Approving…", hidden: "request for" },
-  rejected: { idle: "Reject", busy: "Rejecting…", hidden: "request for" },
-  cancelled: { idle: "Cancel request", busy: "Cancelling…", hidden: "for" },
-  completed: { idle: "Mark as returned", busy: "Saving…", hidden: "for" },
-};
+const LABELS: Record<Decision, { idle: string; busy: string; hidden: string }> =
+  {
+    approved: { idle: "Approve", busy: "Approving…", hidden: "request for" },
+    rejected: { idle: "Reject", busy: "Rejecting…", hidden: "request for" },
+    cancelled: { idle: "Cancel request", busy: "Cancelling…", hidden: "for" },
+    completed: { idle: "Mark as returned", busy: "Saving…", hidden: "for" },
+  };
 
 type RequestActionsProps = {
   requestId: string;

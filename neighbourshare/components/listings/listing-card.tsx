@@ -14,7 +14,10 @@ function formatDate(iso: string) {
 
 export function ListingCard({ listing }: { listing: Listing }) {
   return (
-    <Link href={`/listings/${listing.id}`} className="group block h-full rounded-lg">
+    <Link
+      href={`/listings/${listing.id}`}
+      className="group block h-full rounded-lg"
+    >
       <Card
         image={{ src: listing.photoUrl, alt: listing.title }}
         className="h-full transition-shadow group-hover:shadow-md"

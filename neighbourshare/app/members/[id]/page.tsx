@@ -54,21 +54,31 @@ async function MemberProfile({ params }: { params: Promise<{ id: string }> }) {
       {profile.bio ? (
         <p className="mb-12 max-w-prose whitespace-pre-line">{profile.bio}</p>
       ) : (
-        <p className="mb-12 text-muted">This member hasn&apos;t written a bio yet.</p>
+        <p className="mb-12 text-muted">
+          This member hasn&apos;t written a bio yet.
+        </p>
       )}
 
       <h2 className="mb-6 text-2xl font-semibold">
         Listings <span className="text-muted">({count})</span>
       </h2>
       {count === 0 ? (
-        <p className="text-muted">{profile.name} has no items to lend right now.</p>
+        <p className="text-muted">
+          {profile.name} has no items to lend right now.
+        </p>
       ) : (
         <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {profile.listings.map((listing) => (
             <li key={listing.id}>
-              <Card image={{ src: listing.photoUrl, alt: listing.title }} className="h-full">
+              <Card
+                image={{ src: listing.photoUrl, alt: listing.title }}
+                className="h-full"
+              >
                 <h3 className="mb-1 font-semibold">
-                  <Link href={`/listings/${listing.id}`} className="text-primary underline-offset-4 hover:underline">
+                  <Link
+                    href={`/listings/${listing.id}`}
+                    className="text-primary underline-offset-4 hover:underline"
+                  >
                     {listing.title}
                   </Link>
                 </h3>
@@ -76,7 +86,8 @@ async function MemberProfile({ params }: { params: Promise<{ id: string }> }) {
                   {listing.category} · {listing.condition}
                 </p>
                 <p className="mt-2 text-sm">
-                  Available {formatDate(listing.availableFrom)} to {formatDate(listing.availableTo)}
+                  Available {formatDate(listing.availableFrom)} to{" "}
+                  {formatDate(listing.availableTo)}
                 </p>
               </Card>
             </li>

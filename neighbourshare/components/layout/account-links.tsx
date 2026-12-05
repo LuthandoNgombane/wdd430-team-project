@@ -29,7 +29,9 @@ export async function AccountLinks() {
 
   return (
     <>
-      <span className="max-w-40 truncate text-muted">Hi, {session.user.name}</span>
+      <span className="max-w-40 truncate text-muted">
+        Hi, {session.user.name}
+      </span>
       <form action={signOutAction}>
         <button
           type="submit"

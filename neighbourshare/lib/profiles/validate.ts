@@ -45,7 +45,9 @@ export function validateProfile(
   neighborhoods: readonly string[],
 ): ProfileResult {
   const raw =
-    input && typeof input === "object" ? (input as Record<string, unknown>) : {};
+    input && typeof input === "object"
+      ? (input as Record<string, unknown>)
+      : {};
   const name = text(raw.name);
   const email = text(raw.email).toLowerCase();
   const neighborhood = text(raw.neighborhood);
@@ -74,7 +76,8 @@ export function validateProfile(
       digits < PHONE_MIN_DIGITS ||
       digits > PHONE_MAX_DIGITS
     ) {
-      errors.phone = "Enter a phone number with 7 to 15 digits, like +27 82 555 0101.";
+      errors.phone =
+        "Enter a phone number with 7 to 15 digits, like +27 82 555 0101.";
     }
   }
 

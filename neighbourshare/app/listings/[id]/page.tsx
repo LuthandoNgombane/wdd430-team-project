@@ -101,7 +101,11 @@ async function ListingDetails({ params }: { params: Promise<{ id: string }> }) {
             role="status"
             className="flex gap-3 rounded-md border border-warning bg-warning/10 p-4"
           >
-            <AlertCircleIcon width={20} height={20} className="mt-0.5 shrink-0 text-warning" />
+            <AlertCircleIcon
+              width={20}
+              height={20}
+              className="mt-0.5 shrink-0 text-warning"
+            />
             <div>
               <p className="font-semibold">
                 {pendingOutside === 1

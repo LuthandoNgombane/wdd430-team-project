@@ -20,7 +20,7 @@ export function Header({ accountLinks }: HeaderProps) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
-  // Close the mobile menu whenever the page changes 
+  // Close the mobile menu whenever the page changes
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
@@ -43,7 +43,10 @@ export function Header({ accountLinks }: HeaderProps) {
       className="sticky top-0 z-50 border-b border-border bg-surface"
     >
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="min-w-0 truncate text-xl font-semibold text-primary">
+        <Link
+          href="/"
+          className="min-w-0 truncate text-xl font-semibold text-primary"
+        >
           NeighbourShare
         </Link>
 

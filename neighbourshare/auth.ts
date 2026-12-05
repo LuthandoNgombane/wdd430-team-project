@@ -1,7 +1,7 @@
-import NextAuth from 'next-auth';
-import Credentials from 'next-auth/providers/credentials';
-import { authConfig } from './auth.config';
-import { getSessionUser, verifyCredentials } from '@/lib/users';
+import NextAuth from "next-auth";
+import Credentials from "next-auth/providers/credentials";
+import { authConfig } from "./auth.config";
+import { getSessionUser, verifyCredentials } from "@/lib/users";
 
 export const { auth, handlers, signIn, signOut, unstable_update } = NextAuth({
   ...authConfig,
@@ -13,7 +13,7 @@ export const { auth, handlers, signIn, signOut, unstable_update } = NextAuth({
       // from the database so the header shows the new name. Data sent with
       // the update request itself is ignored, so a session can never hold
       // values that weren't saved.
-      if (params.trigger === 'update' && token.sub) {
+      if (params.trigger === "update" && token.sub) {
         const user = await getSessionUser(token.sub);
         if (user) {
           token.name = user.name;
@@ -26,12 +26,14 @@ export const { auth, handlers, signIn, signOut, unstable_update } = NextAuth({
   providers: [
     Credentials({
       credentials: {
-        email: { label: 'Email', type: 'email' },
-        password: { label: 'Password', type: 'password' },
+        email: { label: "Email", type: "email" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const email = typeof credentials?.email === 'string' ? credentials.email : '';
-        const password = typeof credentials?.password === 'string' ? credentials.password : '';
+        const email =
+          typeof credentials?.email === "string" ? credentials.email : "";
+        const password =
+          typeof credentials?.password === "string" ? credentials.password : "";
         if (!email || !password) return null;
         return verifyCredentials(email, password);
       },
